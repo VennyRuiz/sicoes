@@ -19,7 +19,7 @@
 
     <!-- Styles -->
     @livewireStyles
-    
+
     <link rel="canonical" href="https://flowbite.com/docs/components/accordion/">
 
 </head>
@@ -32,11 +32,11 @@
 
         <!-- Page Heading -->
         @if (isset($header))
-        <header class="bg-white shadow">
-            <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                {{ $header }}
-            </div>
-        </header>
+            <header class="bg-white shadow">
+                <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+                    {{ $header }}
+                </div>
+            </header>
         @endif
 
         <!-- Page Content -->
@@ -56,10 +56,38 @@
                 title: "Felicitaciones!",
                 text: "El registro se ha agregado exitosamente!",
                 icon: "success",
-                timer: 2000
+                timer: 1500
             });
         });
     </script>
+
+    <script>
+            Livewire.on('deleteNote', notaId => {
+                Swal.fire({
+                    title: "Está seguro de Eliminar el Reporte?",
+                    text: "Una vez eliminado no podrá recuperarlo!",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#d33",
+                    cancelButtonColor: "#1F2937",
+                    confirmButtonText: "Si, bórralo!",
+                    cancelButtonText: "Cancelar"
+                }).then((result) => {
+                    if (result.isConfirmed) {                        
+                        
+                        Livewire.dispatchTo('bad-notes.eval-notes', 'destroynote', {notaId: notaId});
+
+                        Swal.fire({
+                            title: "Eliminado!",
+                            text: "El Registro ha sido exitosamente borrado.",
+                            icon: "success"
+                   
+                    });
+                }
+                });
+            })
+
+        </script>
 
 </body>
 

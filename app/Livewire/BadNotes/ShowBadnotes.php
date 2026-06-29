@@ -5,9 +5,11 @@ namespace App\Livewire\BadNotes;
 use Livewire\Component;
 use App\Models\Student;
 use App\Models\Note;
+use App\Models\School_year;
 use App\Models\User;
 use App\Models\Notetype;
 use App\Models\Classroom;
+use Illuminate\Support\Facades\Storage;
 
 use Illuminate\Support\Facades\Auth;
 
@@ -28,6 +30,9 @@ class ShowBadnotes extends Component
     public $notecount = [];
     public $notesbytype = [];
     public $notetype;
+    public $active_school_year="";
+    public $x;
+    public $sexo;
     
     protected $rules = [
         'title'       => 'required|min:5',
@@ -38,23 +43,35 @@ class ShowBadnotes extends Component
     public function mount(Student $studentid)
     {
         $notetypes = Notetype::All();
-
+        
+        $active_school_year = School_year::where('status', 'A')->value('name');
+        $this->active_school_year = School_year::where('status', 'A')->value('name');
+        
         $this->studentid = $studentid->id;
         $student = Student::find($this->studentid);
+
+        $this->sexo = substr($student->curp, 10, 1);
+        $sexo = $this->sexo;
         
         $notes = $student->notes->sortBy([['notetype_id', 'asc'], ['updated_at', 'desc']])->groupBy('notetype_id');
-        return view('livewire.bad-notes.show-badnotes', compact('student', 'notes', 'notetypes'));
-    }
-    
-    public function render(Student $studentid)
-    {
-        $notetypes = Notetype::All();
+        return view('livewire.bad-notes.show-badnotes', compact('student', 'notes', 'notetypes', 'active_school_year', 'sexo'));
+        }
         
-        // $this->studentid = $studentid->id;
-        $student = Student::find($this->studentid);
-        
-        $notes = $student->notes->sortBy([['notetype_id', 'asc'], ['updated_at', 'desc']])->groupBy('notetype_id');
-        return view('livewire.bad-notes.show-badnotes', compact('student', 'notes', 'notetypes'));
+        public function render(Student $studentid)
+        {
+            $notetypes = Notetype::All();
+            
+            $active_school_year = School_year::where('status', 'A')->value('name');
+            $this->active_school_year = School_year::where('status', 'A')->value('name');
+            
+            // $this->studentid = $studentid->id;
+            $student = Student::find($this->studentid);
+            
+            $this->sexo = substr($student->curp, 10, 1);
+            $sexo = $this->sexo;
+
+            $notes = $student->notes->sortBy([['notetype_id', 'asc'], ['updated_at', 'desc']])->groupBy('notetype_id');
+            return view('livewire.bad-notes.show-badnotes', compact('student', 'notes', 'notetypes', 'active_school_year', 'sexo'));
     }
 
     public function newnote()
@@ -75,7 +92,7 @@ class ShowBadnotes extends Component
             'user_id'       => Auth::user()->id
         ]);
 
-        $this->reset('badnotemodal', 'title', 'body', 'revised');
+        $this->reset('badnotemodal', 'title', 'body', 'revised', 'active_school_year', 'sexo');
 
         $this->dispatch('render');
 

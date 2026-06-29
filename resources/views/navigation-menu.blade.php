@@ -23,6 +23,24 @@
                     </x-nav-link>
                 </div>
 
+                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                    <x-nav-link href="{{ route('lastnotes') }}" :active="request()->routeIs('lastnotes')">
+                        Notas
+                    </x-nav-link>
+                </div>
+
+                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                    <x-nav-link href="{{ route('evalnotes') }}" :active="request()->routeIs('evalnotes')">
+                        Evaluar Notas
+                    </x-nav-link>
+                </div>
+
+                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                    <x-nav-link href="{{ route('users') }}" :active="request()->routeIs('users')">
+                        Admin Panel
+                    </x-nav-link>
+                </div>
+
 
 
             </div>
@@ -157,6 +175,27 @@
         <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link href="{{ route('students') }}" :active="request()->routeIs('students')">
                 Alumnos
+                <!-- {{ __('Dashboard') }} -->
+            </x-responsive-nav-link>
+        </div>
+
+        <div class="pt-2 pb-3 space-y-1">
+            <x-responsive-nav-link href="{{ route('lastnotes') }}" :active="request()->routeIs('lastnotas')">
+                Notas
+                <!-- {{ __('lastnotes') }} -->
+            </x-responsive-nav-link>
+        </div>
+
+        <div class="pt-2 pb-3 space-y-1">
+            <x-responsive-nav-link href="{{ route('evalnotes') }}" :active="request()->routeIs('evalnotas')">
+                Evaluar Notas
+                <!-- {{ __('evalnotes') }} -->
+            </x-responsive-nav-link>
+        </div>
+
+        <div class="pt-2 pb-3 space-y-1">
+            <x-responsive-nav-link href="{{ route('users') }}" :active="request()->routeIs('users')">
+                Admin Panel
                 <!-- {{ __('Dashboard') }} -->
             </x-responsive-nav-link>
         </div>

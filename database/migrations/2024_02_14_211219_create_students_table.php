@@ -20,6 +20,8 @@ return new class extends Migration
             $table->string('name');
             $table->string('full_name');
 
+            $table->foreignId('generation_id')->constrained();
+
             $table->timestamps();
         });
     }

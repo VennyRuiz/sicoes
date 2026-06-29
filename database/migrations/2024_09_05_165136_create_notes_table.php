@@ -19,6 +19,7 @@ return new class extends Migration
             $table->foreignId('notetype_id')->default('1');
             $table->string('title');
             $table->text('body');
+            $table->integer('minuspoints')->nullable();
             
             $table->foreignId('user_id')->constrained();
 

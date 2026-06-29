@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Livewire\Students\ShowStudents;
 use App\Livewire\Badnotes\ShowBadnotes;
 use App\Livewire\Admin\Users\ShowUsers;
+use App\Livewire\BadNotes\LastNotes;
+use App\Livewire\BadNotes\EvalNotes;
 
 /*
 |--------------------------------------------------------------------------
@@ -36,4 +38,7 @@ Route::middleware(['auth:sanctum','verified'])->get('/badnotes/{studentid}',Show
 
 Route::middleware(['auth:sanctum','verified'])->get('/admin/users',ShowUsers::class)->name('users');
 
+Route::middleware(['auth:sanctum','verified'])->get('/lastnotes',LastNotes::class)->name('lastnotes');
+
+Route::middleware(['auth:sanctum','verified'])->get('/evalnotes',EvalNotes::class)->name('evalnotes');
 

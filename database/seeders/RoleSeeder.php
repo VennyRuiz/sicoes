@@ -20,9 +20,13 @@ class RoleSeeder extends Seeder
         $role3 = Role::create(['name' => 'Administrativo']);
         $role4 = Role::create(['name' => 'Docente']);
         $role5 = Role::create(['name' => 'Prefecto']);
+        $role6 = Role::create(['name' => 'Medico']);
 
-        $permission1 = Permission::create(['name' => 'Students.show-student']);
-        $permission2 = Permission::create(['name' => 'Students.create-student']);
-        $permission3 = Permission::create(['name' => 'Badnotes.show-badnotes']);
+        $permission1 = Permission::create(['name' => 'students.index'])->syncRoles([$role1, $role2, $role3, $role4, $role5, $role6]);
+        $permission2 = Permission::create(['name' => 'students.create'])->syncRoles([$role1, $role3]);
+        $permission3 = Permission::create(['name' => 'badnotes.index'])->syncRoles([$role1, $role2, $role3, $role4, $role5, $role6]);
+        $permission4 = Permission::create(['name' => 'badnotes.create'])->syncRoles([$role1, $role2, $role3, $role4, $role5, $role6]);
+
+
     }
 }

@@ -32,6 +32,7 @@ class CreateStudent extends Component
             'name' => 'Nombre',
             'priap' => 'Apellido Paterno'
             ]);
+            
         Student::create([
             'curp'      => $this->curp,
             'name'      => $this->name,

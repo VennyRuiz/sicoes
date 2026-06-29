@@ -18,6 +18,7 @@ class Note extends Model
     protected $fillable = [
         'title',
         'body',
+        'minuspoints',
         'student_id',
         'notetype_id',
         'user_id'
@@ -28,9 +29,14 @@ class Note extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function notetype(): HasOne
+    public function student(): BelongsTo
     {
-        return $this->HasOne(Notetype::class);
+        return $this->belongsTo(Student::class);
+    }
+
+    public function notetype(): BelongsTo
+    {
+        return $this->belongsTo(Notetype::class);
     }
 
     protected function title(): Attribute

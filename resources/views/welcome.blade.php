@@ -60,23 +60,23 @@
                     <div class="relative h-96 overflow-hidden rounded-base">
                         <!-- Item 1 -->
                         <div class="hidden duration-700 ease-in-out" data-carousel-item>
-                            <img src="/../storage/slider/01.jpg" class="absolute block w-full" alt="...">
+                            <img src="{{asset('storage/slider/01.jpg')}}" class="absolute block w-full" alt="...">
                         </div>
                         <!-- Item 2 -->
                         <div class="hidden duration-700 ease-in-out" data-carousel-item>
-                            <img src="/../storage/slider/02.webp" class="absolute block w-full" alt="...">
+                            <img src="{{asset('storage/slider/02.jpg')}}" class="absolute block w-full" alt="...">
                         </div>
                         <!-- Item 3 -->
                         <div class="hidden duration-700 ease-in-out" data-carousel-item>
-                            <img src="/../storage/slider/03.jpg" class="absolute block w-full" alt="...">
+                            <img src="{{asset('storage/slider/03.jpg')}}" class="absolute block w-full" alt="...">
                         </div>
                         <!-- Item 4 -->
                         <div class="hidden duration-700 ease-in-out" data-carousel-item>
-                            <img src="/../storage/slider/04.jpg" class="absolute block w-full" alt="...">
+                            <img src="{{asset('storage/slider/04.jpg')}}" class="absolute block w-full" alt="...">
                         </div>
                         <!-- Item 5 -->
                         <div class="hidden duration-700 ease-in-out" data-carousel-item>
-                            <img src="/../storage/slider/05.webp" class="absolute block w-full" alt="...">
+                            <img src="{{asset('storage/slider/05.jpg')}}" class="absolute block w-full" alt="...">
                         </div>
                     </div>
                     <!-- Slider indicators -->
